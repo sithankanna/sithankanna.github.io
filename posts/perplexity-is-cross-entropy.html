@@ -22,6 +22,7 @@
         <nav>
           <h2>Contents</h2>
           <a href="#perplexity">1. Perplexity</a>
+          <a href="#numbers">2. What the Numbers Mean</a>
         </nav>
       </aside>
 
@@ -81,6 +82,24 @@
         \[
         \ln\operatorname{PP}(Y)=\operatorname{CE}(Y).
         \]
+
+        <h2 class="section" id="numbers">What the Numbers Mean</h2>
+
+        <p>Undo the log:</p>
+
+        \[
+        e^{-\operatorname{CE}(Y)}
+        = \left(\prod_{t=1}^{N} p_\theta(y_t\mid y_{&lt;t})\right)^{1/N}.
+        \]
+
+        <p>
+          So \(e^{-\operatorname{CE}}\) is the geometric mean of the probability
+          the model assigns to the correct token. A cross entropy of \(0.7\)
+          gives \(e^{-0.7}\approx 0.50\): on (geometric) average, the model puts
+          about 50% on the correct token. The perplexity is
+          \(e^{0.7}\approx 2.0\), as if the model were choosing uniformly
+          between two tokens.
+        </p>
       </article>
     </main>
   </body>
