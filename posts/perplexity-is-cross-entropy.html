@@ -100,6 +100,50 @@
           \(e^{0.76}\approx 2.1\), as if the model were choosing uniformly
           between about two tokens.
         </p>
+
+        <p>
+          Applying the same conversion to the log perplexities quoted in the
+          OpenAI post:
+        </p>
+
+        <div class="data-table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th class="name">Model</th>
+                <th>Log perplexity</th>
+                <th>\(e^{-\operatorname{CE}}\)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="name">GPT&#8209;3.5</td>
+                <td>0.99</td>
+                <td>37%</td>
+              </tr>
+              <tr>
+                <td class="name">GPT&#8209;4</td>
+                <td>0.91</td>
+                <td>40%</td>
+              </tr>
+              <tr>
+                <td class="name">&ldquo;Losses below 0.8&rdquo;</td>
+                <td>0.80</td>
+                <td>45%</td>
+              </tr>
+              <tr>
+                <td class="name">Model producing the maths results</td>
+                <td>0.76</td>
+                <td>47%</td>
+              </tr>
+              <tr>
+                <td class="name">Next expected window</td>
+                <td>0.68&ndash;0.70</td>
+                <td>50&ndash;51%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </article>
     </main>
   </body>
