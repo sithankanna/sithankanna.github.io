@@ -30,10 +30,9 @@
         <p class="post-meta">28 November 2026</p>
 
         <p>
-          OpenAI's recent post,
+          Inspired by OpenAI's recent post,
           <a href="https://openai.com/index/perplexity-and-intelligence/">Perplexity
-          and Intelligence</a>, reminded me of this simple fact: the log of perplexity is the
-          cross-entropy loss.
+          and Intelligence</a>:
         </p>
 
         <h2 class="section" id="perplexity">Perplexity</h2>
@@ -49,7 +48,7 @@
 
         \[
         \mathcal{L}_{\textsf{CE}}
-        = -\sum_{k=1}^{d_{\text{vocab}}} y_{t,k}\ln\hat{y}_{t,k}(y_0,\ldots,y_{t-1}).
+        = -\sum_{k=1}^{d_{\text{vocab}}} y_{t,k}\ln\hat{y}_{t,k}(y_{&lt;t}).
         \]
 
         <p>
@@ -67,14 +66,14 @@
 
         \[
         \operatorname{PP}(Y)
-        = \exp\!\left(-\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(y_i\mid y_{&lt;i})\right).
+        = \exp\!\left(-\frac{1}{N}\sum_{t=1}^{N}\ln p_\theta(y_t\mid y_{&lt;t})\right).
         \]
 
         <p>The cross entropy averaged over the same sequence is</p>
 
         \[
         \operatorname{CE}(Y)
-        = -\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(y_i\mid y_{&lt;i}).
+        = -\frac{1}{N}\sum_{t=1}^{N}\ln p_\theta(y_t\mid y_{&lt;t}).
         \]
 
         <p>The term inside the exponential is exactly \(\operatorname{CE}(Y)\). So</p>
