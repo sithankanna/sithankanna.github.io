@@ -52,38 +52,38 @@
 
         \[
         \mathcal{L}_{\textsf{CE}}
-        = -\sum_{i=1}^{d_{\text{vocab}}} y_i\ln\hat{y}_i(x_0,\ldots,x_{t-1}).
+        = -\sum_{i=1}^{d_{\text{vocab}}} y_i\ln\hat{y}_i(y_0,\ldots,y_{t-1}).
         \]
 
         <p>
           With a one-hot target, only the term for the observed token
-          \(x_t\) survives, leaving \(-\ln p_\theta(x_t\mid x_{&lt;t})\).
+          \(y_t\) survives, leaving \(-\ln p_\theta(y_t\mid y_{&lt;t})\).
         </p>
 
         <p>Take a sequence of \(N\) tokens</p>
 
         \[
-        X=(x_1,\ldots,x_N).
+        Y=(y_1,\ldots,y_N).
         \]
 
         <p>Its perplexity is</p>
 
         \[
-        \operatorname{PP}(X)
-        = \exp\!\left(-\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(x_i\mid x_{&lt;i})\right).
+        \operatorname{PP}(Y)
+        = \exp\!\left(-\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(y_i\mid y_{&lt;i})\right).
         \]
 
         <p>The cross entropy averaged over the same sequence is</p>
 
         \[
-        \operatorname{CE}(X)
-        = -\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(x_i\mid x_{&lt;i}).
+        \operatorname{CE}(Y)
+        = -\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(y_i\mid y_{&lt;i}).
         \]
 
-        <p>The term inside the exponential is exactly \(\operatorname{CE}(X)\). So</p>
+        <p>The term inside the exponential is exactly \(\operatorname{CE}(Y)\). So</p>
 
         \[
-        \ln\operatorname{PP}(X)=\operatorname{CE}(X).
+        \ln\operatorname{PP}(Y)=\operatorname{CE}(Y).
         \]
       </article>
     </main>
