@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Log perplexity is the cross-entropy loss. A one-line derivation.">
+    <title>(Log) Perplexity is Cross Entropy</title>
+    <link rel="stylesheet" href="../css/site.css">
+    <script src="../js/mathjax-config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script defer src="../js/toc.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <a class="site-name" href="../index.html">Sithan Kanna</a>
+      </div>
+    </header>
+
+    <main class="shell layout">
+      <aside class="sidebar" aria-label="Contents">
+        <nav>
+          <h2>Contents</h2>
+          <a href="#cross-entropy">1. Cross Entropy</a>
+          <a href="#perplexity">2. Perplexity</a>
+        </nav>
+      </aside>
+
+      <article class="post-body">
+        <h1>(Log) Perplexity is Cross Entropy</h1>
+        <p class="post-meta">28 November 2026</p>
+
+        <p>
+          OpenAI showed perplexity in one of their recent results, which
+          reminded me of this simple fact: the log of perplexity is the
+          cross-entropy loss.
+        </p>
+
+        <h2 class="section" id="cross-entropy">Cross Entropy</h2>
+
+        <p>For \(C\) classes, the cross entropy is</p>
+
+        \[
+        \mathcal{L}_{\textsf{CE}}
+        = -\sum_{i=1}^{C} y_i\ln\hat{y}_i.
+        \]
+
+        <p>
+          For next-token prediction, the classes are the tokens in the
+          vocabulary, and the prediction is conditioned on the previous tokens:
+        </p>
+
+        \[
+        \mathcal{L}_{\textsf{CE}}
+        = -\sum_{i=1}^{d_{\text{vocab}}} y_i\ln\hat{y}_i(x_0,\ldots,x_{t-1}).
+        \]
+
+        <p>
+          With a one-hot target, only the term for the observed token
+          \(x_t\) survives, leaving \(-\ln p_\theta(x_t\mid x_{&lt;t})\).
+        </p>
+
+        <h2 class="section" id="perplexity">Perplexity</h2>
+
+        <p>Take a sequence of \(N\) tokens</p>
+
+        \[
+        X=(x_1,\ldots,x_N).
+        \]
+
+        <p>Its perplexity is</p>
+
+        \[
+        \operatorname{PP}(X)
+        = \exp\!\left(-\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(x_i\mid x_{&lt;i})\right).
+        \]
+
+        <p>The cross entropy averaged over the same sequence is</p>
+
+        \[
+        \operatorname{CE}(X)
+        = -\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(x_i\mid x_{&lt;i}).
+        \]
+
+        <p>The term inside the exponential is exactly \(\operatorname{CE}(X)\). So</p>
+
+        \[
+        \ln\operatorname{PP}(X)=\operatorname{CE}(X).
+        \]
+      </article>
+    </main>
+  </body>
+</html>
