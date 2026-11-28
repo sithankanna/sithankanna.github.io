@@ -38,16 +38,13 @@
 
         <h2 class="section" id="perplexity">Perplexity</h2>
 
-        <p>For \(C\) classes, the cross entropy is</p>
-
-        \[
-        \mathcal{L}_{\textsf{CE}}
-        = -\sum_{i=1}^{C} y_i\ln\hat{y}_i.
-        \]
-
         <p>
-          For next-token prediction, the classes are the tokens in the
-          vocabulary, and the prediction is conditioned on the previous tokens:
+          Consider predicting the token at position \(t\). The classes are the
+          tokens in the vocabulary, indexed by \(k=1,\ldots,d_{\text{vocab}}\).
+          Here \(y_{t,k}\) is the target for token \(k\) (1 for the observed
+          token, 0 otherwise) and \(\hat{y}_{t,k}\) is the model's predicted
+          probability of token \(k\) given the previous tokens. The cross
+          entropy is
         </p>
 
         \[
